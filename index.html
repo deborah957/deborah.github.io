@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ink: #0f0e0c;
+    --ink-muted: #6b6860;
+    --ink-faint: #b5b3ae;
+    --paper: #faf8f4;
+    --paper-warm: #f3efe8;
+    --paper-accent: #e8e2d8;
+    --accent: #c8410a;
+    --accent-light: #f7ede6;
+    --accent-dark: #8c2c06;
+    --teal: #0b6e56;
+    --teal-light: #e1f5ee;
+    --blue: #185fa5;
+    --blue-light: #e6f1fb;
+    --amber: #ba7517;
+    --amber-light: #faeeda;
+    --font-display: 'DM Serif Display', Georgia, serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+    --max: 900px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #f0ece4;
+      --ink-muted: #9e9a94;
+      --ink-faint: #4a4844;
+      --paper: #131210;
+      --paper-warm: #1a1814;
+      --paper-accent: #252320;
+      --accent: #f0623a;
+      --accent-light: #2e1a12;
+      --accent-dark: #f5845f;
+      --teal: #1d9e75;
+      --teal-light: #04342c;
+      --blue: #378add;
+      --blue-light: #042c53;
+      --amber: #ef9f27;
+      --amber-light: #412402;
+    }
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--paper);
+    border-bottom: 1px solid var(--paper-accent);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px;
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ─── HERO ─── */
+  .hero {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 7rem 2rem 5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .hero-left { }
+  .hero-tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    background: var(--accent-light);
+    padding: 4px 12px;
+    border-radius: 2px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: 3.8rem;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--ink-muted);
+    line-height: 1.75;
+    margin-bottom: 2.5rem;
+    max-width: 380px;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--paper);
+    background: var(--ink);
+    padding: 12px 24px;
+    text-decoration: none;
+    border-radius: 2px;
+    letter-spacing: 0.02em;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .hero-cta:hover { background: var(--accent); transform: translateY(-1px); }
+  .hero-cta span { font-size: 1rem; }
+
+  .hero-right {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .stat-card {
+    background: var(--paper-warm);
+    border: 1px solid var(--paper-accent);
+    border-radius: 4px;
+    padding: 1.25rem;
+  }
+  .stat-card:first-child { grid-column: span 2; background: var(--accent-light); border-color: transparent; }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-card:first-child .stat-num { color: var(--accent); font-size: 3rem; }
+  .stat-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* ─── SECTION ─── */
+  section { max-width: var(--max); margin: 0 auto; padding: 5rem 2rem; }
+  .section-header {
+    display: flex; align-items: baseline; gap: 1.5rem;
+    margin-bottom: 3rem;
+    border-bottom: 1px solid var(--paper-accent);
+    padding-bottom: 1.25rem;
+  }
+  .section-num {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  /* ─── SKILLS ─── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .skill-item {
+    background: var(--paper-warm);
+    border: 1px solid var(--paper-accent);
+    border-radius: 4px;
+    padding: 1.25rem 1.5rem;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .skill-item:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .skill-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+  .skill-name {
+    font-weight: 500;
+    font-size: 0.95rem;
+    margin-bottom: 4px;
+    color: var(--ink);
+  }
+  .skill-tools {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.02em;
+  }
+
+  /* ─── PROJECTS ─── */
+  .projects-list { display: flex; flex-direction: column; gap: 2px; }
+  .project-card {
+    background: var(--paper-warm);
+    border: 1px solid var(--paper-accent);
+    border-radius: 4px;
+    padding: 2rem 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1rem 3rem;
+    align-items: start;
+    transition: border-color 0.2s, background 0.2s;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: transparent;
+    border-radius: 4px 0 0 4px;
+    transition: background 0.2s;
+  }
+  .project-card:hover { background: var(--paper); border-color: var(--ink-faint); }
+  .project-card:hover::before { background: var(--accent); }
+  .project-header { display: flex; align-items: center; gap: 12px; margin-bottom: 0.75rem; }
+  .project-num {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--ink-faint);
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+  }
+  .project-title {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .project-desc {
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    line-height: 1.65;
+    margin-bottom: 1.25rem;
+  }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 2px;
+    border: 1px solid;
+  }
+  .tag-py { color: var(--blue); background: var(--blue-light); border-color: transparent; }
+  .tag-sql { color: var(--teal); background: var(--teal-light); border-color: transparent; }
+  .tag-viz { color: var(--amber); background: var(--amber-light); border-color: transparent; }
+  .tag-ml { color: var(--accent); background: var(--accent-light); border-color: transparent; }
+  .tag-dash { color: var(--ink-muted); background: var(--paper-accent); border-color: transparent; }
+  .project-meta { text-align: right; flex-shrink: 0; }
+  .project-impact {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .project-impact-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--ink-faint);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* ─── ABOUT ─── */
+  .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem; align-items: start; }
+  .about-text p { color: var(--ink-muted); margin-bottom: 1rem; font-size: 0.95rem; line-height: 1.8; }
+  .about-text p strong { color: var(--ink); font-weight: 500; }
+  .contact-block {
+    background: var(--paper-warm);
+    border: 1px solid var(--paper-accent);
+    border-radius: 4px;
+    padding: 2rem;
+  }
+  .contact-heading {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    margin-bottom: 1.5rem;
+    color: var(--ink);
+  }
+  .contact-link {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+    text-decoration: none;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--paper-accent);
+    transition: color 0.2s;
+  }
+  .contact-link:last-child { border-bottom: none; }
+  .contact-link:hover { color: var(--accent); }
+  .contact-link-icon {
+    width: 28px; height: 28px;
+    background: var(--paper-accent);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid var(--paper-accent);
+    padding: 2rem;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--ink-faint);
+    letter-spacing: 0.04em;
+  }
+
+  @media (max-width: 700px) {
+    .hero { grid-template-columns: 1fr; padding: 4rem 1.5rem 3rem; gap: 3rem; }
+    .hero h1 { font-size: 2.8rem; }
+    .hero-right { grid-template-columns: 1fr 1fr; }
+    .hero-right .stat-card:first-child { grid-column: span 2; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .project-card { grid-template-columns: 1fr; }
+    .project-meta { text-align: left; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    section { padding: 3.5rem 1.5rem; }
+    nav { padding: 0 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Your Name</a>
+  <ul class="nav-links">
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <span class="hero-tag">Data Analyst</span>
+    <h1>Turning <em>raw data</em> into clear decisions</h1>
+    <p class="hero-desc">I transform complex datasets into actionable insights through rigorous analysis, compelling visualizations, and storytelling that drives real business outcomes.</p>
+    <a href="#projects" class="hero-cta">View my work <span>↓</span></a>
+  </div>
+  <div class="hero-right">
+    <div class="stat-card">
+      <div class="stat-num">6+</div>
+      <div class="stat-label">Projects completed</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Years experience</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">4</div>
+      <div class="stat-label">Tools mastered</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Selected Projects</h2>
+  </div>
+  <div class="projects-list">
+
+    <a class="project-card" href="#">
+      <div>
+        <div class="project-header">
+          <span class="project-num">P-01</span>
+          <h3 class="project-title">Sales Performance Dashboard</h3>
+        </div>
+        <p class="project-desc">Built an end-to-end dashboard tracking $2M+ in monthly revenue across 12 product lines. Identified underperforming segments that led to a 15% increase in quarterly sales after strategy pivot.</p>
+        <div class="project-tags">
+          <span class="tag tag-py">Python</span>
+          <span class="tag tag-sql">SQL</span>
+          <span class="tag tag-viz">Tableau</span>
+          <span class="tag tag-dash">Dashboard</span>
+        </div>
+      </div>
+      <div class="project-meta">
+        <div class="project-impact">+15%</div>
+        <div class="project-impact-label">Revenue lift</div>
+      </div>
+    </a>
+
+    <a class="project-card" href="#">
+      <div>
+        <div class="project-header">
+          <span class="project-num">P-02</span>
+          <h3 class="project-title">Customer Churn Prediction</h3>
+        </div>
+        <p class="project-desc">Developed a machine learning model to predict customer churn with 87% accuracy. Enabled the retention team to proactively target at-risk customers, reducing churn rate by 22% over 6 months.</p>
+        <div class="project-tags">
+          <span class="tag tag-py">Python</span>
+          <span class="tag tag-ml">Scikit-learn</span>
+          <span class="tag tag-viz">Matplotlib</span>
+        </div>
+      </div>
+      <div class="project-meta">
+        <div class="project-impact">87%</div>
+        <div class="project-impact-label">Model accuracy</div>
+      </div>
+    </a>
+
+    <a class="project-card" href="#">
+      <div>
+        <div class="project-header">
+          <span class="project-num">P-03</span>
+          <h3 class="project-title">Supply Chain Optimization</h3>
+        </div>
+        <p class="project-desc">Analyzed 3 years of supply chain data across 40+ vendors to identify bottlenecks and demand patterns. Recommended inventory changes that reduced holding costs by $180K annually.</p>
+        <div class="project-tags">
+          <span class="tag tag-sql">SQL</span>
+          <span class="tag tag-py">Pandas</span>
+          <span class="tag tag-dash">PowerBI</span>
+        </div>
+      </div>
+      <div class="project-meta">
+        <div class="project-impact">$180K</div>
+        <div class="project-impact-label">Cost saved/yr</div>
+      </div>
+    </a>
+
+    <a class="project-card" href="#">
+      <div>
+        <div class="project-header">
+          <span class="project-num">P-04</span>
+          <h3 class="project-title">Marketing Attribution Analysis</h3>
+        </div>
+        <p class="project-desc">Built a multi-touch attribution model to evaluate 8 marketing channels. Findings reallocated 30% of ad spend toward high-ROI channels, improving customer acquisition cost by 40%.</p>
+        <div class="project-tags">
+          <span class="tag tag-py">Python</span>
+          <span class="tag tag-sql">SQL</span>
+          <span class="tag tag-viz">Looker</span>
+        </div>
+      </div>
+      <div class="project-meta">
+        <div class="project-impact">–40%</div>
+        <div class="project-impact-label">CAC reduction</div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background: var(--paper-warm); max-width: 100%; padding: 5rem 0;">
+  <div style="max-width: var(--max); margin: 0 auto; padding: 0 2rem;">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Technical Skills</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-item">
+        <div class="skill-icon">🐍</div>
+        <div class="skill-name">Python</div>
+        <div class="skill-tools">Pandas · NumPy · Scikit-learn · Seaborn</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon">🗄️</div>
+        <div class="skill-name">SQL</div>
+        <div class="skill-tools">PostgreSQL · MySQL · BigQuery · dbt</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon">📊</div>
+        <div class="skill-name">Data Visualization</div>
+        <div class="skill-tools">Tableau · Power BI · Looker · Matplotlib</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon">📈</div>
+        <div class="skill-name">Statistics & ML</div>
+        <div class="skill-tools">Regression · Classification · A/B Testing</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon">☁️</div>
+        <div class="skill-name">Cloud & Data Pipelines</div>
+        <div class="skill-tools">GCP · AWS · Airflow · Spark</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon">📋</div>
+        <div class="skill-name">Excel & Spreadsheets</div>
+        <div class="skill-tools">Advanced Excel · Google Sheets · Pivot Tables</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">About</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a data analyst with a passion for <strong>finding the story hidden inside datasets</strong>. I believe the best analysis doesn't just answer what happened — it reveals why it happened and what to do next.</p>
+      <p>My background spans industries including e-commerce, logistics, and marketing. I enjoy working across the full data lifecycle — from messy raw data extraction to polished executive dashboards.</p>
+      <p>When I'm not building models or writing queries, I'm writing about data storytelling and staying current with emerging tools in the analytics ecosystem.</p>
+    </div>
+    <div class="contact-block">
+      <h3 class="contact-heading">Get in touch</h3>
+      <a href="mailto:you@email.com" class="contact-link">
+        <span class="contact-link-icon">✉</span>
+        you@email.com
+      </a>
+      <a href="https://linkedin.com" class="contact-link">
+        <span class="contact-link-icon">in</span>
+        linkedin.com/in/yourname
+      </a>
+      <a href="https://github.com" class="contact-link">
+        <span class="contact-link-icon">gh</span>
+        github.com/yourhandle
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Built with intention · &copy; 2026
+</footer>
+
+</body>
+</html>
